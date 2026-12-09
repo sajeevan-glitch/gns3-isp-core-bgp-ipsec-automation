@@ -1,0 +1,14 @@
+inventory.ini 
+[routers]
+HQ-EDGE       ansible_host=192.168.44.20
+HQ-EDGE2      ansible_host=192.168.44.22
+BRANCH-EDGE   ansible_host=192.168.44.24
+BRANCH-EDGE2  ansible_host=192.168.44.26
+
+[routers:vars]
+ansible_network_cli_ssh_type=paramiko
+ansible_connection=ansible.netcommon.network_cli
+ansible_network_os=cisco.ios.ios
+ansible_user=ansible
+ansible_password=Ansible123
+

@@ -1,0 +1,27 @@
+cat backup.yml         
+---
+- name: Backup router configs
+  hosts: routers
+  gather_facts: no
+  vars:
+    backup_dir: "{{ lookup('env','HOME') }}/router-backups"
+    today: "{{ '%Y-%m-%d_%H%M' | strftime }}"
+
+  tasks:
+    - name: Create backup folder
+      ansible.builtin.file:
+        path: "{{ backup_dir }}"
+        state: directory
+      delegate_to: localhost
+      run_once: true
+
+    - name: Get running config
+      cisco.ios.ios_command:
+        commands: show running-config
+      register: cfg
+
+    - name: Save config to file
+      ansible.builtin.copy:
+        content: "{{ cfg.stdout[0] }}"
+        dest: "{{ backup_dir }}/{{ inventory_hostname }}_{{ today }}.cfg"
+      delegate_to: localhost
